@@ -1,11 +1,15 @@
-import Mercury from '@postlight/mercury-parser';
+import Parser from '@postlight/parser';
 
-import { corsSuccessResponse, corsErrorResponse, runWarm } from './utils';
+import {
+  corsSuccessResponse,
+  corsErrorResponse,
+  runWarm,
+} from './utils/index.ts';
 
 const parseHtml = async ({ body }, context, cb) => {
   const { url, html } = JSON.parse(body);
 
-  const result = await Mercury.parse(url, { html });
+  const result = await Parser.parse(url, { html });
 
   return cb(
     null,

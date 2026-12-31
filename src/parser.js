@@ -9,7 +9,11 @@ import {
 const parser = async ({ queryStringParameters }) => {
   const { url } = queryStringParameters;
 
-  const result = await Parser.parse(url, { contentType: 'text' });
+  const userAgent = process.env.PARSER_USER_AGENT;
+  const result = await Parser.parse(url, {
+    contentType: 'text',
+    headers: userAgent ? { 'User-Agent': userAgent } : {},
+  });
 
   return result
     ? corsSuccessResponse(result)

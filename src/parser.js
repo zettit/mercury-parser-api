@@ -9,7 +9,7 @@ import {
 const parser = async ({ queryStringParameters }, context, cb) => {
   const { url } = queryStringParameters;
 
-  const result = await Parser.parse(url);
+  const result = await Parser.parse(url, { contentType: 'text' });
 
   return cb(
     null,

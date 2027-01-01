@@ -16,4 +16,4 @@ const parseHtml = async ({ body }) => {
     : corsErrorResponse({ message: 'There was an error parsing that URL.' });
 };
 
-export default runWarm(parseHtml);
+export const handler = runWarm(parseHtml);

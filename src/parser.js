@@ -20,4 +20,4 @@ const parser = async ({ queryStringParameters }) => {
     : corsErrorResponse({ message: 'There was an error parsing that URL.' });
 };
 
-export default runWarm(parser);
+export const handler = runWarm(parser);

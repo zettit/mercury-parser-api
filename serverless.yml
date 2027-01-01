@@ -33,7 +33,7 @@ custom:
 
 functions:
   postlightParser:
-    handler: src/parser.default
+    handler: src/parser.handler
     timeout: 10
     memorySize: 256
     events:
@@ -47,7 +47,7 @@ functions:
           enabled: true
 
   parseHtml:
-    handler: src/parse-html.default
+    handler: src/parse-html.handler
     timeout: 10
     memorySize: 256
     events:
